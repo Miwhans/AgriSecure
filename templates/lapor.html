@@ -1,0 +1,42 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+    <div><b>🌱 AgriSecure</b></div>
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>🌿 Laporan Kondisi Tanaman</h2>
+        <p>Isi data tanaman untuk membantu pemantauan kondisi pertanian.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input name="nama_tanaman" placeholder="Nama Tanaman, contoh: Padi, Cabai, Anggrek" required>
+            <input name="lokasi" placeholder="Lokasi Lahan" required>
+
+            <select name="kondisi">
+                <option>Sehat</option>
+                <option>Terserang Hama</option>
+                <option>Kekurangan Air</option>
+                <option>Kekurangan Nutrisi</option>
+            </select>
+
+            <textarea name="catatan" placeholder="Catatan kondisi tanaman"></textarea>
+
+            <input type="file" name="foto" required>
+
+            <button type="submit">Kirim Laporan</button>
+        </form>
+    </div>
+</div>

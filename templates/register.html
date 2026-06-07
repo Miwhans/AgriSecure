@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <div class="card">
+        <div class="hero">
+            <h1>🌾 Daftar AgriSecure</h1>
+            <p>Buat akun monitoring pertanian</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input name="nama" placeholder="Nama Lengkap" required>
+            <input name="email" placeholder="Email" required>
+            <input name="password" type="password" placeholder="Password minimal 6 karakter" required>
+
+            <select name="role">
+                <option value="petani">Petani</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit">Daftar</button>
+        </form>
+
+        <p>Sudah punya akun? <a href="/login">Login</a></p>
+    </div>
+</div>

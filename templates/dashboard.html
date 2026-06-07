@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+    <div><b>🌱 AgriSecure</b></div>
+    <div>
+        {% if session.role == "petani" %}
+            <a href="/lapor">Buat Laporan</a>
+        {% endif %}
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>Dashboard Pertanian</h2>
+        <p>Halo, <b>{{ session.nama }}</b></p>
+        <p>Role: <span class="badge">{{ session.role }}</span></p>
+    </div>
+
+    <h2>Data Laporan Tanaman</h2>
+
+    {% for l in laporan %}
+        <div class="card">
+            <h3>🌿 {{ l[2] }}</h3>
+            <p><b>Lokasi:</b> {{ l[3] }}</p>
+            <p><b>Kondisi:</b> {{ l[4] }}</p>
+            <p><b>Catatan:</b> {{ l[5] }}</p>
+            <p><b>Status:</b> <span class="badge">{{ l[7] }}</span></p>
+        </div>
+    {% else %}
+        <div class="card">
+            <p>Belum ada laporan tanaman.</p>
+        </div>
+    {% endfor %}
+</div>
